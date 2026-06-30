@@ -1,0 +1,45 @@
+package org.internship.Entities;
+
+
+import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name="Makinat")
+public class Vehicle {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long Id;
+
+    @Column(name = "Targa", nullable = false, unique = true)
+    private String plate;
+
+    @Column(name = "Brand", nullable = false)
+    private String brand;
+
+    @Column(name = "production_year", nullable = false)
+    private LocalDate productionYear;
+
+    @Column(name = "Color", length = 50)
+    private String color;
+
+    @ManyToOne
+    @JoinColumn(name = "citizen_id")
+    private Citizen citizen;
+
+    @OneToMany(mappedBy = "vehicle")
+    private List<Fine> gjobatMakines;
+
+    public Vehicle(){};
+
+    public Vehicle(String targa, String brand, LocalDate vitiProdhimit, String color){
+        this.brand = brand;
+        this.plate = targa;
+        this.productionYear = vitiProdhimit;
+        this.gjobatMakines = new ArrayList<>();
+        this.color = color;
+    }
+}
