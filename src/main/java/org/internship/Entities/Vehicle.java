@@ -2,12 +2,17 @@ package org.internship.Entities;
 
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import org.internship.Enums.FineStatus;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
 @Table(name="Makinat")
 public class Vehicle {
     @Id
@@ -41,5 +46,20 @@ public class Vehicle {
         this.productionYear = vitiProdhimit;
         this.gjobatMakines = new ArrayList<>();
         this.color = color;
+    }
+
+    public void addFine(Fine fine){
+        this.gjobatMakines.add(fine);
+        fine.setFineStatus(FineStatus.CONFIRMED);
+    }
+
+    public List<Fine> gjobatEPapaguara(){
+        ArrayList<Fine> gjobat = new ArrayList<>();
+        for (Fine f:this.gjobatMakines){
+            if(f.getFineStatus().equals(FineStatus.CONFIRMED)){
+                gjobat.add(f);
+            }
+        }
+        return gjobat;
     }
 }

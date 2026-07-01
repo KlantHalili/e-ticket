@@ -5,20 +5,26 @@
              version="3.0">
 
     <persistence-unit name="jpa-example-pu" transaction-type="RESOURCE_LOCAL">
+        <!-- Register all entities -->
+        <class>org.internship.Entities.Citizen</class>
+        <class>org.internship.Entities.Police</class>
+        <class>org.internship.Entities.Vehicle</class>
+        <class>org.internship.Entities.Fine</class>
+        <class>org.internship.Entities.Payment</class>
+        <class>org.internship.Entities.Human</class>
 
         <properties>
             <!-- JDBC connection -->
-            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/punat_e_mia"/>
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:~/punat_e_mia;AUTO_SERVER=TRUE"/>
             <property name="jakarta.persistence.jdbc.user" value="sa"/>
             <property name="jakarta.persistence.jdbc.password" value=""/>
 
             <!-- Hibernate -->
-            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
             <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.format_sql" value="true"/>
         </properties>
-
     </persistence-unit>
 </persistence>

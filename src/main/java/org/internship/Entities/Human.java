@@ -37,12 +37,12 @@ public class Human {
 
     public Human(){};
 
-    public Human(String firstName, String lastName, LocalDate birthdate, String email, String phoneNumber, UserRole userRole){
+    public Human(String firstName, String lastName, LocalDate birthdate, String email, String phoneNumber){
         this.birthdate = birthdate;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.phoneNumber = phoneNumber;
-        this.userRole = userRole;
+        this.userRole = UserRole.GUEST;
     }
 }
