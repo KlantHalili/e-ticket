@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 import org.internship.EmFactory;
 import org.internship.Entities.Police;
+import org.internship.Entities.Vehicle;
 
 public class PoliceRepo {
     private EntityManager em;
@@ -62,5 +63,16 @@ public class PoliceRepo {
             em.remove(Police);
         }
         et.commit();
+    }
+
+    public Police findPoliceByBadgeNumber(Long badgeId) {
+        return em.createQuery(
+                        "SELECT v FROM Police v WHERE v.badge = :badge",
+                        Police.class
+                )
+                .setParameter("badge", badgeId)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
     }
 }

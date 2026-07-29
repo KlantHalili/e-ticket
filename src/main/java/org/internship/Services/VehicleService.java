@@ -3,9 +3,13 @@ package org.internship.Services;
 import org.internship.Entities.Citizen;
 import org.internship.Entities.Fine;
 import org.internship.Entities.Vehicle;
+import org.internship.Enums.FineStatus;
 import org.internship.Repositories.CitizenRepo;
 import org.internship.Repositories.FineRepo;
 import org.internship.Repositories.VehicleRepo;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class VehicleService {
     private CitizenRepo citizenRepo;
@@ -40,6 +44,26 @@ public class VehicleService {
     public void printFinesByPlate(String carPlate){
         FineService fineService = new FineService();
         for(Fine f: fineService.finesByPlateNumber(carPlate)){
+            System.out.println("Gjoba me ID "+f.getId()+
+                    "Vendosur nga efektivi: "+f.getPolice().getLastName()+
+                    "Me shumen: "+f.getFineAmount()+
+                    "Ne makinen e pronarit: "+f.getVehicle().getCitizen().getLastName());
+        }
+    }
+
+    public void delete(Long Id){
+        vehicleRepo.delete(Id);
+    }
+
+    public void printUnpaidFinesByPlate(String carPlate){
+        FineService fineService = new FineService();
+        List<Fine> unpaidFines = fineService.finesByPlateNumber(carPlate).stream()
+                .filter(f-> f.getFineStatus().equals(FineStatus.CONFIRMED))
+                .toList();
+        if(unpaidFines.isEmpty()){
+            System.out.println("Nuk ka gjoba te papaguara per kete makine.");
+        }
+        for(Fine f: unpaidFines){
             System.out.println("Gjoba me ID "+f.getId()+
                     "Vendosur nga efektivi: "+f.getPolice().getLastName()+
                     "Me shumen: "+f.getFineAmount()+

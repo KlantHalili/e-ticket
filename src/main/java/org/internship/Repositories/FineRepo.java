@@ -58,4 +58,13 @@ public class FineRepo {
                 .getResultList();
     }
 
+    public List<Fine> findByCitizenId(Long citizenId) {
+        return em.createQuery(
+                        "SELECT f FROM Fine f WHERE f.vehicle.citizen.id = :citizenId",
+                        Fine.class
+                )
+                .setParameter("citizenId", citizenId)
+                .getResultList();
+    }
+
 }

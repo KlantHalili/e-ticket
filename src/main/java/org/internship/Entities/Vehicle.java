@@ -7,6 +7,7 @@ import lombok.Setter;
 import org.internship.Enums.FineStatus;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,10 +41,11 @@ public class Vehicle {
 
     public Vehicle(){};
 
-    public Vehicle(String targa, String brand, LocalDate vitiProdhimit, String color){
+    public Vehicle(String targa, String brand, String vitiProdhimit, String color){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyyy");
+        this.productionYear = LocalDate.parse(vitiProdhimit, formatter);
         this.brand = brand;
         this.plate = targa;
-        this.productionYear = vitiProdhimit;
         this.gjobatMakines = new ArrayList<>();
         this.color = color;
     }

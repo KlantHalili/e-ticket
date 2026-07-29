@@ -1,5 +1,6 @@
 package org.internship.Services;
 
+import org.internship.Entities.Citizen;
 import org.internship.Entities.Human;
 import org.internship.Entities.Police;
 import org.internship.Enums.UserRole;
@@ -37,7 +38,23 @@ public class HumanService {
     }
 
     public void createPolice(Police police){
+        Police police1 = policeRepo.findPoliceByBadgeNumber(police.getBadge());
+        if(police1!=null){
+            throw new IllegalArgumentException("Polici eshte already ne database");
+        }
         policeRepo.create(police);
+    }
+
+    public void createCitizen(Citizen citizen){
+        Citizen citizen1 = citizenRepo.findCitizenByPassport(citizen.getPassportId());
+        if(citizen1!=null){
+            throw new IllegalArgumentException("Qytetari eshte already ne database");
+        }
+        citizenRepo.create(citizen);
+    }
+
+    public Human read(Long Id){
+        return humanRepo.read(Id);
     }
 
 }

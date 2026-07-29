@@ -71,6 +71,10 @@ public class FineService {
 
     }
 
+    public List<Fine> finesByCitizenId(Long Id){
+        return fineRepo.findByCitizenId(Id);
+    }
+
     public List<Fine> finesByPlateNumber(String targa){
         List<Fine> gjobatEMakines = fineRepo.findAllFines().stream()
                 .filter(f -> f.getVehicle().getPlate().equals(targa))
@@ -80,6 +84,14 @@ public class FineService {
 
     public void changeFineDescription(Fine fine, String description){
         fine.setDescription(description);
+        fineRepo.update(fine);
+    }
+
+    public Fine read(Long Id){
+        return fineRepo.read(Id);
+    }
+
+    public void update(Fine fine){
         fineRepo.update(fine);
     }
 }

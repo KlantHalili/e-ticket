@@ -6,6 +6,7 @@ import lombok.Setter;
 import org.internship.Enums.UserRole;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 @Entity
 @Table(name = "Humans")
@@ -37,8 +38,9 @@ public class Human {
 
     public Human(){};
 
-    public Human(String firstName, String lastName, LocalDate birthdate, String email, String phoneNumber){
-        this.birthdate = birthdate;
+    public Human(String firstName, String lastName, String birthdate, String email, String phoneNumber){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyyy");
+        this.birthdate = LocalDate.parse(birthdate, formatter);
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
