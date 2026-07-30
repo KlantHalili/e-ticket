@@ -31,6 +31,19 @@ public class VehicleService {
         vehicleRepo.update(vehicle);
     }
 
+    public void addCarToCitizen(Long citizenId, Vehicle vehicle){
+        if(vehicle.getCitizen()!=null){
+            throw new IllegalArgumentException("Makina i perket already nje owneri");
+        }
+        Citizen citizen = citizenRepo.read(citizenId);
+        if(citizen == null){
+            throw new IllegalArgumentException("The citizen doesn't exist");
+        }
+        citizen.addVehicle(vehicle);
+        citizenRepo.update(citizen);
+        vehicleRepo.update(vehicle);
+    }
+
     public void removeCarFromCitizen(Citizen citizen, Vehicle vehicle){
         if (vehicle.getCitizen()==null){
             throw new IllegalArgumentException("Makina nuk ka nje owner");

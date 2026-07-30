@@ -49,6 +49,13 @@ public class Vehicle {
         this.gjobatMakines = new ArrayList<>();
         this.color = color;
     }
+    public Vehicle(String targa, String brand, LocalDate productionYear, String color) {
+        this.productionYear = productionYear;
+        this.brand = brand;
+        this.plate = targa;
+        this.gjobatMakines = new ArrayList<>();
+        this.color = color;
+    }
 
     public void addFine(Fine fine){
         this.gjobatMakines.add(fine);

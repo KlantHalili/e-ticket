@@ -47,4 +47,13 @@ public class Human {
         this.phoneNumber = phoneNumber;
         this.userRole = UserRole.GUEST;
     }
+    public Human(String firstName, String lastName, LocalDate birthdate, String email, String phoneNumber){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyyy");
+        this.birthdate = birthdate;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.userRole = UserRole.GUEST;
+    }
 }
